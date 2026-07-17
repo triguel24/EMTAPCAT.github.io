@@ -1,0 +1,428 @@
+// Colors
+$primary-color: #cd7e29; // Orange
+$accent-color: #cd7e29; // Orange accent
+$border-color: #e2e8f0;
+$bg-light: #f8fafc;
+$text-main: #0f172a; // Dark Blue (subtitulo1)
+$text-muted: #475569; // Dark Blue lighter (subtitulo2)
+
+// Header Styling (consistent with Tab 1)
+.catalog-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #a9682a 0%, #cd7e29 100%);
+    --color: #ffffff;
+    --border-width: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.brand-title,
+.brand-title-large {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.5px;
+
+  .brand-primary {
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .brand-secondary {
+    font-weight: 400;
+    color: $accent-color;
+    background: rgba(205, 126, 41, 0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+}
+
+.profile-content {
+  --background: #f8fafc;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+// CARD 1: IDENTITY CARD
+.profile-identity-card {
+  width: 100%;
+  border-radius: 16px;
+  margin: 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #ffffff;
+  overflow: hidden;
+
+  .avatar-banner {
+    background: linear-gradient(135deg, #a9682a 0%, #cd7e29 100%);
+    height: 110px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .avatar-wrapper {
+    position: absolute;
+    bottom: -36px;
+    width: 80px;
+    height: 80px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #ffffff;
+
+    .avatar-icon {
+      font-size: 5rem;
+      color: #94a3b8;
+    }
+  }
+}
+
+.identity-content {
+  padding: 48px 16px 20px !important;
+  text-align: center;
+}
+
+.user-main-info {
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: $text-main;
+    margin: 0 0 2px;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .user-tag {
+    font-size: 0.85rem;
+    color: $text-muted;
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+
+  .role-badge-container {
+    display: flex;
+    justify-content: center;
+
+    ion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+
+      &.badge-admin {
+        --background: #fef3c7;
+        --color: #b45309;
+        border: 1px solid #fde68a;
+      }
+
+      &.badge-normal {
+        --background: #f1f5f9;
+        --color: #475569;
+        border: 1px solid #e2e8f0;
+      }
+    }
+  }
+}
+
+// GENERAL CARD STYLING FOR SECTIONS
+.profile-section-card {
+  width: 100%;
+  border-radius: 16px;
+  margin: 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #ffffff;
+  overflow: hidden;
+
+  .section-card-content {
+    padding: 20px 16px !important;
+  }
+
+  .section-card-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: $text-main;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Outfit', sans-serif;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+
+    .title-icon {
+      font-size: 1.15rem;
+      color: $primary-color;
+    }
+  }
+}
+
+// DETAILS LIST
+.profile-details-list {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  padding: 0;
+
+  .detail-item {
+    --background: #ffffff !important;
+    background: #ffffff !important;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --border-color: #f1f5f9;
+    --min-height: 54px;
+    color: #0f172a !important;
+
+    .detail-item-icon {
+      color: $primary-color !important;
+      font-size: 1.2rem;
+      margin-right: 12px;
+    }
+
+    h3 {
+      font-size: 0.72rem;
+      color: #475569 !important;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #0f172a !important;
+      font-weight: 600;
+      margin: 0;
+
+      &.role-text {
+        text-transform: capitalize;
+      }
+    }
+  }
+}
+
+// ADMIN DATABASE CONFIG CARD
+.admin-db-card {
+  border-left: 4px solid $primary-color;
+}
+
+.connection-status-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+
+  .status-indicator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .status-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569 !important;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+  }
+}
+
+.db-form-list {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  padding: 0;
+  margin: 0;
+
+  .db-form-item {
+    --background: #ffffff !important;
+    background: #ffffff !important;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --border-width: 0;
+    margin-bottom: 12px;
+    color: #0f172a !important;
+
+    &.toggle-item {
+      --min-height: 48px;
+      --background: #f8fafc !important;
+      background: #f8fafc !important;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .toggle-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a !important;
+    }
+
+    .custom-toggle {
+      --handle-background: #ffffff;
+      --handle-background-checked: #ffffff;
+      --background: #cbd5e1;
+      --background-checked: #cd7e29;
+    }
+
+    &.stacked-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .db-field-label {
+      font-size: 0.72rem;
+      color: #475569 !important;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+
+      .required {
+        color: #ef4444;
+      }
+    }
+
+    .db-input {
+      --background: #f8fafc !important;
+      background: #f8fafc !important;
+      --color: #0f172a !important;
+      color: #0f172a !important;
+      --border-radius: 8px;
+      --padding-start: 10px;
+      --padding-end: 10px;
+      font-size: 0.88rem;
+      border: 1px solid #cbd5e1;
+      height: 38px;
+    }
+  }
+}
+
+.db-inputs-container {
+  padding-top: 8px;
+}
+
+.db-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+
+  .db-save-btn {
+    --border-radius: 8px;
+    font-weight: 700;
+    height: 42px;
+    margin: 0;
+    text-transform: none;
+    font-size: 0.9rem;
+    --box-shadow: 0 4px 10px rgba(205, 126, 41, 0.1);
+  }
+
+  .db-test-btn {
+    --border-radius: 8px;
+    font-weight: 600;
+    height: 42px;
+    margin: 0;
+    text-transform: none;
+    font-size: 0.9rem;
+
+    .btn-spinner {
+      margin-right: 6px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.test-result-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin-top: 12px;
+
+  .alert-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .alert-message {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  &.success-alert {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+
+    .alert-icon {
+      color: #166534;
+    }
+  }
+
+  &.error-alert {
+    background: #fdf2f2;
+    border: 1px solid #fde8e8;
+    color: #9b1c1c;
+
+    .alert-icon {
+      color: #9b1c1c;
+    }
+  }
+}
+
+// LOGOUT BUTTON SECTION
+.logout-section-container {
+  width: 100%;
+  margin-top: 12px;
+
+  .logout-btn {
+    --border-radius: 8px;
+    font-weight: 700;
+    height: 44px;
+    margin: 0;
+    text-transform: none;
+    font-size: 0.92rem;
+    --border-color: #ef4444;
+    --color: #ef4444;
+
+    &:hover {
+      --background: rgba(239, 68, 68, 0.05);
+    }
+  }
+}

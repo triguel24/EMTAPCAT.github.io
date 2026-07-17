@@ -1,0 +1,72 @@
+<ion-content class="login-bg">
+  <div class="login-wrapper">
+    <ion-card class="login-card">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <ion-icon name="shield-half"></ion-icon>
+        </div>
+        <h1>EMTAPECA</h1>
+        <p>Catálogo & Gestión de Usuarios</p>
+      </div>
+
+      <ion-card-header>
+        <ion-card-title>Iniciar Sesión</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="login()">
+          <ion-item class="login-item">
+            <ion-label position="stacked">Usuario</ion-label>
+            <ion-input 
+              [(ngModel)]="username" 
+              name="username" 
+              type="text" 
+              placeholder="Nombre de usuario" 
+              class="login-input" 
+              required>
+              <ion-icon name="person" slot="start" class="input-icon"></ion-icon>
+            </ion-input>
+          </ion-item>
+
+          <ion-item class="login-item">
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-input 
+              [(ngModel)]="password" 
+              name="password" 
+              type="password" 
+              placeholder="••••••••" 
+              class="login-input" 
+              required>
+              <ion-icon name="lock-closed" slot="start" class="input-icon"></ion-icon>
+            </ion-input>
+          </ion-item>
+
+          @if (errorMessage) {
+            <div class="error-box">
+              <ion-icon name="warning-outline"></ion-icon>
+              <span>{{ errorMessage }}</span>
+            </div>
+          }
+
+          <div class="action-section">
+            <ion-button type="submit" expand="block" class="login-btn">
+              Ingresar
+            </ion-button>
+          </div>
+        </form>
+
+        <div class="credentials-helper">
+          <h4>Credenciales de Prueba:</h4>
+          <div class="helper-row">
+            <span class="role">Administrador:</span>
+            <span class="creds"><strong>admin</strong> / 123</span>
+          </div>
+          <div class="helper-row">
+            <span class="role">Normal (Vendedor):</span>
+            <span class="creds"><strong>user</strong> / 123</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

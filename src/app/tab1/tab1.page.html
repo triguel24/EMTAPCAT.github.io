@@ -1,0 +1,338 @@
+<ion-header [translucent]="true" class="catalog-header">
+  <ion-toolbar class="header-toolbar">
+    <ion-title>
+      <div class="brand-title">
+        <span class="brand-primary">EMTAPECA</span>
+        <span class="brand-secondary">Catálogo</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense" class="catalog-header-condense">
+    <ion-toolbar>
+      <ion-title size="large">
+        <div class="brand-title-large">
+          <span class="brand-primary">EMTAPECA</span>
+          <span class="brand-secondary">Catálogo</span>
+        </div>
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Search and Filtering Section -->
+  <div class="filter-section">
+    <ion-searchbar 
+      [(ngModel)]="searchQuery" 
+      placeholder="Buscar por nombre o código..." 
+      debounce="150" 
+      class="custom-searchbar">
+    </ion-searchbar>
+
+    <div class="category-scroll-container">
+      <div class="category-scroll">
+        @for (cat of categories; track cat) {
+          <ion-chip 
+            [class.active-chip]="selectedCategory === cat" 
+            (click)="selectCategory(cat)"
+            class="filter-chip">
+            <ion-label>{{ cat }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container ion-padding ion-text-center">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="loading-text">Cargando catálogo...</p>
+    </div>
+  } @else if (hasLoadError) {
+    <div class="error-container ion-padding ion-text-center">
+      <div class="error-card">
+        <ion-icon name="alert-circle-outline" class="error-icon"></ion-icon>
+        <h2 class="error-title">Error al cargar catalogo</h2>
+        <p class="error-description">
+          Hubo un problema de conexión con la base de datos de Firebase Storage.
+          Por favor verifica la configuración en la pestaña de perfil.
+        </p>
+        <ion-button fill="outline" color="primary" (click)="loadCatalog()" class="retry-btn">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Reintentar
+        </ion-button>
+      </div>
+    </div>
+  } @else {
+    <!-- Products Grid -->
+    <ion-grid class="products-grid">
+      <ion-row>
+        @for (product of filteredProducts; track product.id) {
+          <ion-col size="12" size-sm="6" size-md="4" size-lg="3" class="product-col">
+            <ion-card class="product-card" (click)="openDetailModal(product)">
+              <div class="image-container">
+                <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
+                <div class="category-badge">
+                  <ion-badge>{{ product.category }}</ion-badge>
+                </div>
+              </div>
+              
+              <ion-card-header class="card-header-flex">
+                <div class="header-left">
+                  <ion-card-title class="product-title">{{ product.name }}</ion-card-title>
+                  <p class="product-description-short">{{ product.description }}</p>
+                </div>
+                <div class="header-right">
+                  <span class="product-code-large">{{ product.code }}</span>
+                </div>
+              </ion-card-header>
+
+              <ion-card-content>
+                <div class="price-row">
+                  <span class="info-label">Precio</span>
+                  <span class="info-value">${{ product.price | number:'1.2-2' }}</span>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        } @empty {
+          <ion-col size="12" class="empty-state">
+            <div class="empty-state-content">
+              <ion-icon name="close" class="empty-icon"></ion-icon>
+              <h3>Sin resultados</h3>
+              <p>No encontramos ningún producto que coincida con tu búsqueda.</p>
+            </div>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  }
+
+  <!-- Add Product FAB -->
+  @if (isAdmin) {
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
+      <ion-fab-button (click)="openAddModal()" color="primary">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
+
+  <!-- Add Product Modal -->
+  <ion-modal [isOpen]="isAddModalOpen" (didDismiss)="closeAddModal()" class="custom-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar class="modal-toolbar">
+          <ion-title>{{ isEditing ? 'Editar Producto' : 'Nuevo Producto' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeAddModal()" class="close-btn">
+              <ion-icon name="close" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding modal-content">
+        <div class="form-container">
+          <div class="form-instructions">
+            <p>Completa los campos para {{ isEditing ? 'modificar el' : 'registrar un nuevo' }} producto en el catálogo de EMTAPECA.</p>
+          </div>
+
+          <ion-item class="custom-item">
+            <ion-label position="stacked">Nombre del Producto <span class="required">*</span></ion-label>
+            <ion-input 
+              [(ngModel)]="newProduct.name" 
+              placeholder="Ej. Taladro de Impacto 1/2" 
+              type="text" 
+              class="custom-input"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <div class="form-row">
+            <ion-item class="custom-item form-col">
+              <ion-label position="stacked">Código del Producto <span class="required">*</span></ion-label>
+              <ion-input 
+                [(ngModel)]="newProduct.code" 
+                placeholder="Ej. TL-500-HD" 
+                type="text" 
+                class="custom-input"
+                required>
+              </ion-input>
+            </ion-item>
+
+            <ion-item class="custom-item form-col">
+              <ion-label position="stacked">Referencia</ion-label>
+              <ion-input 
+                [(ngModel)]="newProduct.reference" 
+                placeholder="Ej. REF-100" 
+                type="text" 
+                class="custom-input">
+              </ion-input>
+            </ion-item>
+          </div>
+
+          <ion-item class="custom-item">
+            <ion-label position="stacked">Categoría</ion-label>
+            <ion-select [(ngModel)]="newProduct.category" (ionChange)="onCategoryChange($event)" interface="popover" class="custom-select">
+              @for (cat of categories.slice(1); track cat) {
+                <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+              }
+              <ion-select-option value="NEW_CATEGORY">+ Nueva categoría...</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          @if (isCreatingNewCategory) {
+            <ion-item class="custom-item">
+              <ion-label position="stacked">Nombre de la Nueva Categoría <span class="required">*</span></ion-label>
+              <ion-input 
+                [(ngModel)]="customCategoryName" 
+                placeholder="Ej. Repuestos de Motor" 
+                type="text" 
+                class="custom-input">
+              </ion-input>
+            </ion-item>
+          }
+
+          <ion-item class="custom-item">
+            <ion-label position="stacked">Precio ($ USD)</ion-label>
+            <ion-input 
+              [(ngModel)]="newProduct.price" 
+              type="number" 
+              min="0" 
+              placeholder="0.00" 
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item class="custom-item">
+            <ion-label position="stacked">Enlace de Imagen (URL)</ion-label>
+            <ion-input 
+              [(ngModel)]="newProduct.imageUrl" 
+              placeholder="Ej. https://url-de-imagen.com/foto.jpg" 
+              type="url" 
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item class="custom-item">
+            <ion-label position="stacked">Compatibilidad</ion-label>
+            <ion-input 
+              [(ngModel)]="newProduct.compatibility" 
+              placeholder="Ej. Chevrolet Spark, repuestos universales, herramientas de mano..." 
+              type="text" 
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item class="custom-item">
+            <ion-label position="stacked">Descripción Detallada <span class="required">*</span></ion-label>
+            <ion-textarea 
+              [(ngModel)]="newProduct.description" 
+              placeholder="Escribe detalles técnicos, garantía, especificaciones..." 
+              rows="4" 
+              class="custom-textarea"
+              required>
+            </ion-textarea>
+          </ion-item>
+
+          <div class="form-actions">
+            <ion-button 
+              expand="block" 
+              (click)="saveProduct()" 
+              [disabled]="!newProduct.name || !newProduct.code || !newProduct.description || (isCreatingNewCategory && !customCategoryName.trim())"
+              class="submit-btn">
+              {{ isEditing ? 'Guardar Cambios' : 'Añadir al Catálogo' }}
+            </ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Product Detail Modal -->
+  <ion-modal [isOpen]="isDetailModalOpen" (didDismiss)="closeDetailModal()" class="custom-modal detail-modal">
+    <ng-template>
+      @if (selectedProduct) {
+        <ion-header>
+          <ion-toolbar class="modal-toolbar">
+            <ion-title>Detalle del Producto</ion-title>
+            <ion-buttons slot="end">
+              @if (isAdmin) {
+                <ion-button (click)="openEditModal(selectedProduct)" class="edit-btn">
+                  <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+                </ion-button>
+                <ion-button (click)="deleteProduct(selectedProduct.id)" class="delete-btn">
+                  <ion-icon name="trash-outline" slot="icon-only" color="danger"></ion-icon>
+                </ion-button>
+              }
+              <ion-button (click)="closeDetailModal()" class="close-btn">
+                <ion-icon name="close" slot="icon-only"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+
+        <ion-content class="detail-modal-content">
+          <div class="detail-hero">
+            <div class="detail-image-container">
+              <img [src]="selectedProduct.imageUrl" [alt]="selectedProduct.name" />
+            </div>
+            <div class="detail-category-badge">
+              <ion-badge color="primary">{{ selectedProduct.category }}</ion-badge>
+            </div>
+          </div>
+
+          <div class="detail-body ion-padding">
+            <div class="detail-header-info">
+              <div class="detail-meta-row">
+                <span class="detail-code">
+                  <ion-icon name="barcode-outline"></ion-icon>
+                  CÓDIGO: {{ selectedProduct.code }}
+                </span>
+                @if (selectedProduct.reference) {
+                  <span class="detail-reference">
+                    <ion-icon name="bookmark-outline"></ion-icon>
+                    REF: {{ selectedProduct.reference }}
+                  </span>
+                }
+              </div>
+              <h2>{{ selectedProduct.name }}</h2>
+            </div>
+
+            <div class="detail-stats-grid">
+              <div class="detail-stat-card full-width-card">
+                <div class="stat-icon-wrapper price-icon">
+                  <ion-icon name="pricetag-outline"></ion-icon>
+                </div>
+                <div class="stat-content">
+                  <span class="stat-label">Precio Sugerido</span>
+                  <span class="stat-value">${{ selectedProduct.price | number:'1.2-2' }}</span>
+                </div>
+              </div>
+            </div>
+
+            @if (selectedProduct.compatibility) {
+              <div class="detail-compatibility-section">
+                <h3>
+                  <ion-icon name="build-outline"></ion-icon>
+                  Compatibilidad
+                </h3>
+                <p>{{ selectedProduct.compatibility }}</p>
+              </div>
+            }
+
+            <div class="detail-description-section">
+              <h3>
+                <ion-icon name="document-text-outline"></ion-icon>
+                Descripción Técnica
+              </h3>
+              <p>{{ selectedProduct.description }}</p>
+            </div>
+          </div>
+        </ion-content>
+      }
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

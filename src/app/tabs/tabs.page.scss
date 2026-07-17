@@ -1,0 +1,22 @@
+ion-tab-bar {
+  --color-selected: #cd7e29;
+  --background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+  height: 56px;
+  
+  ion-tab-button {
+    --color: #64748b;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    
+    &::part(native) {
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    
+    &.tab-selected {
+      font-weight: 700;
+    }
+  }
+}

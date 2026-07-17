@@ -1,0 +1,272 @@
+// Colors
+$primary-color: #cd7e29; // Orange
+$accent-color: #cd7e29; // Orange accent
+$border-color: #e2e8f0;
+$bg-light: #f8fafc;
+$text-main: #0f172a; // Dark Blue (subtitulo1)
+$text-muted: #475569; // Dark Blue lighter (subtitulo2)
+
+// Header Styling (consistent with Tab 1)
+.catalog-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #a9682a 0%, #cd7e29 100%);
+    --color: #ffffff;
+    --border-width: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.brand-title, .brand-title-large {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.5px;
+  
+  .brand-primary {
+    font-weight: 800;
+    color: #ffffff;
+  }
+  
+  .brand-secondary {
+    font-weight: 400;
+    color: $accent-color;
+    background: rgba(205, 126, 41, 0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+}
+
+.users-content {
+  --background: #f8fafc;
+}
+
+.main-container {
+  padding-top: 16px;
+}
+
+// Admin Card general styling
+.admin-card {
+  border-radius: 16px;
+  margin: 8px 0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #ffffff;
+  overflow: hidden;
+  
+  ion-card-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 20px;
+    
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: $primary-color;
+      
+      .card-icon {
+        font-size: 1.5rem;
+        color: #475569;
+      }
+      
+      ion-card-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin: 0;
+      }
+    }
+  }
+  
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+// Custom Inputs
+.custom-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --border-color: transparent; // Hide default ion-item bottom border
+  margin-bottom: 16px;
+  
+  .custom-input, .custom-select {
+    --background: #f8fafc !important;
+    background: #f8fafc !important;
+    --color: #0f172a !important;
+    color: #0f172a !important;
+    --label-color: #475569 !important;
+    --label-color-focused: #cd7e29 !important;
+    --placeholder-color: #94a3b8 !important;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+    width: 100%;
+    margin-top: 4px;
+    
+    // Proper alignment for inputs inside ion-item
+    padding: 6px 12px;
+  }
+}
+
+.password-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  color: #166534;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+  
+  ion-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: #15803d;
+  }
+  
+  strong {
+    color: #14532d;
+  }
+}
+
+.error-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #b91c1c;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+  
+  ion-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+}
+
+.success-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  color: #15803d;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+  
+  ion-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+}
+
+.create-btn {
+  --background: linear-gradient(135deg, #a9682a 0%, #cd7e29 100%);
+  --border-radius: 8px;
+  font-weight: 700;
+  height: 44px;
+  --box-shadow: 0 4px 10px rgba(205, 126, 41, 0.15);
+  margin: 0;
+}
+
+// User List layout
+.list-card-content {
+  padding: 0 !important;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  
+  th {
+    background: #f8fafc;
+    padding: 14px 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  td {
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: $text-main;
+    vertical-align: middle;
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+  
+  tr:hover td {
+    background-color: #f8fafc;
+  }
+  
+  .username-cell {
+    font-weight: 600;
+    color: $primary-color;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none; // keep internal layout alignment clean
+    
+    .cell-icon {
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+  }
+  
+  .role-cell {
+    ion-badge {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      
+      &.admin-badge {
+        --background: #eff6ff;
+        --color: #1d4ed8;
+      }
+      
+      &.normal-badge {
+        --background: #f1f5f9;
+        --color: #475569;
+      }
+    }
+  }
+
+  .password-cell {
+    font-size: 0.9rem;
+    font-weight: 500;
+    
+    .password-hidden {
+      color: #94a3b8;
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+    }
+    
+    .password-visible {
+      color: $text-main;
+      font-family: monospace, sans-serif;
+    }
+  }
+}

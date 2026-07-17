@@ -1,0 +1,169 @@
+<ion-header [translucent]="true" class="catalog-header">
+  <ion-toolbar>
+    <ion-title>
+      <div class="brand-title">
+        <span class="brand-primary">EMTAPECA</span>
+        <span class="brand-secondary">Usuarios</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="users-content">
+  <ion-header collapse="condense" class="catalog-header-condense">
+    <ion-toolbar>
+      <ion-title size="large">
+        <div class="brand-title-large">
+          <span class="brand-primary">EMTAPECA</span>
+          <span class="brand-secondary">Usuarios</span>
+        </div>
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="ion-padding main-container">
+    <ion-grid>
+      <ion-row>
+        <!-- Form to Add User -->
+        <ion-col size="12" size-lg="5">
+          <ion-card class="admin-card">
+            <ion-card-header>
+              <div class="card-title-row">
+                <ion-icon name="person-add-outline" class="card-icon"></ion-icon>
+                <ion-card-title>Registrar Usuario</ion-card-title>
+              </div>
+            </ion-card-header>
+
+            <ion-card-content>
+              <form (ngSubmit)="createUser()">
+                <ion-item class="custom-item">
+                  <ion-input 
+                    label="Nombre Completo *"
+                    labelPlacement="stacked"
+                    [(ngModel)]="newName" 
+                    name="newName" 
+                    placeholder="Ej. Carlos Mendoza" 
+                    type="text" 
+                    class="custom-input" 
+                    required>
+                  </ion-input>
+                </ion-item>
+
+                <ion-item class="custom-item">
+                  <ion-input 
+                    label="Nombre de Usuario *"
+                    labelPlacement="stacked"
+                    [(ngModel)]="newUsername" 
+                    name="newUsername" 
+                    placeholder="Ej. carlosm" 
+                    type="text" 
+                    class="custom-input" 
+                    required>
+                  </ion-input>
+                </ion-item>
+
+                <ion-item class="custom-item">
+                  <ion-input 
+                    label="Contraseña Personalizada *"
+                    labelPlacement="stacked"
+                    [(ngModel)]="newPassword" 
+                    name="newPassword" 
+                    placeholder="Ej. ContraseñaSegura123" 
+                    type="password" 
+                    class="custom-input" 
+                    required>
+                  </ion-input>
+                </ion-item>
+
+                <ion-item class="custom-item">
+                  <ion-select 
+                    label="Rol del Usuario"
+                    labelPlacement="stacked"
+                    [(ngModel)]="newRole" 
+                    name="newRole" 
+                    interface="popover" 
+                    class="custom-select">
+                    <ion-select-option value="normal">Normal (Solo Catálogo)</ion-select-option>
+                    <ion-select-option value="administrador">Administrador (Control Total)</ion-select-option>
+                  </ion-select>
+                </ion-item>
+
+                @if (errorMessage) {
+                  <div class="error-msg">
+                    <ion-icon name="alert-circle-outline"></ion-icon>
+                    <span>{{ errorMessage }}</span>
+                  </div>
+                }
+
+                @if (successMessage) {
+                  <div class="success-msg">
+                    <ion-icon name="person-add-outline"></ion-icon>
+                    <span>{{ successMessage }}</span>
+                  </div>
+                }
+
+                <div class="form-actions">
+                  <ion-button type="submit" expand="block" [disabled]="!newUsername || !newName || !newPassword" class="create-btn">
+                    Registrar Usuario
+                  </ion-button>
+                </div>
+              </form>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <!-- User Listing table -->
+        <ion-col size="12" size-lg="7">
+          <ion-card class="admin-card list-card">
+            <ion-card-header>
+              <div class="card-title-row">
+                <ion-icon name="people-outline" class="card-icon"></ion-icon>
+                <ion-card-title>Usuarios Registrados</ion-card-title>
+              </div>
+            </ion-card-header>
+
+            <ion-card-content class="list-card-content">
+              <div class="table-responsive">
+                <table class="users-table">
+                  <thead>
+                    <tr>
+                      <th>Usuario</th>
+                      <th>Nombre</th>
+                      <th>Rol</th>
+                      <th>Contraseña</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (user of users; track user.username) {
+                      <tr>
+                        <td class="username-cell">
+                          <ion-icon name="person-outline" class="cell-icon"></ion-icon>
+                          &#64;{{ user.username }}
+                        </td>
+                        <td class="name-cell">{{ user.name }}</td>
+                        <td class="role-cell">
+                          @if (user.role === 'administrador') {
+                            <ion-badge color="primary" class="admin-badge">Admin</ion-badge>
+                          } @else {
+                            <ion-badge color="medium" class="normal-badge">Normal</ion-badge>
+                          }
+                        </td>
+                        <td class="password-cell">
+                          @if (user.role === 'administrador') {
+                            <span class="password-hidden">••••••</span>
+                          } @else {
+                            <span class="password-visible">{{ user.password || '123' }}</span>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

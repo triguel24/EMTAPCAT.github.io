@@ -1,0 +1,184 @@
+<ion-header [translucent]="true" class="catalog-header">
+  <ion-toolbar>
+    <ion-title>
+      <div class="brand-title">
+        <span class="brand-primary">EMTAPECA</span>
+        <span class="brand-secondary">Mi Perfil</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+  <ion-header collapse="condense" class="catalog-header-condense">
+    <ion-toolbar>
+      <ion-title size="large">
+        <div class="brand-title-large">
+          <span class="brand-primary">EMTAPECA</span>
+          <span class="brand-secondary">Mi Perfil</span>
+        </div>
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  @if (user) {
+    <div class="ion-padding profile-container">
+      
+      <!-- CARD 1: MAIN IDENTITY -->
+      <ion-card class="profile-identity-card">
+        <div class="avatar-banner">
+          <div class="avatar-wrapper">
+            <ion-icon name="person-circle-outline" class="avatar-icon"></ion-icon>
+          </div>
+        </div>
+        <ion-card-content class="identity-content">
+          <div class="user-main-info">
+            <h2>{{ user.name }}</h2>
+            <p class="user-tag">&#64;{{ user.username }}</p>
+            <div class="role-badge-container">
+              @if (user.role === 'administrador') {
+                <ion-badge class="badge-admin">
+                  <ion-icon name="shield-outline"></ion-icon>
+                  Administrador
+                </ion-badge>
+              } @else {
+                <ion-badge class="badge-normal">
+                  <ion-icon name="person-outline"></ion-icon>
+                  Usuario Normal
+                </ion-badge>
+              }
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- CARD 2: ACCOUNT DETAILS -->
+      <ion-card class="profile-section-card">
+        <ion-card-content class="section-card-content">
+          <h3 class="section-card-title">
+            <ion-icon name="person-outline" class="title-icon"></ion-icon>
+            Detalles de la Cuenta
+          </h3>
+          
+          <ion-list class="profile-details-list" lines="full">
+            <ion-item class="detail-item">
+              <ion-icon name="person-outline" slot="start" class="detail-item-icon"></ion-icon>
+              <ion-label>
+                <h3>Nombre de Usuario</h3>
+                <p>{{ user.username }}</p>
+              </ion-label>
+            </ion-item>
+            <ion-item class="detail-item">
+              <ion-icon name="shield-half-outline" slot="start" class="detail-item-icon"></ion-icon>
+              <ion-label>
+                <h3>Rol del Sistema</h3>
+                <p class="role-text">{{ user.role }}</p>
+              </ion-label>
+            </ion-item>
+            <ion-item class="detail-item">
+              <ion-icon name="business-outline" slot="start" class="detail-item-icon"></ion-icon>
+              <ion-label>
+                <h3>Empresa</h3>
+                <p>Empresas Tavárez Peralta, S.A.</p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- CARD 3: DATABASE CONFIGURATION (ADMIN ONLY) -->
+      @if (user.role === 'administrador') {
+        <ion-card class="profile-section-card admin-db-card">
+          <ion-card-content class="section-card-content">
+            <h3 class="section-card-title db-title-header">
+              <ion-icon name="cloud-outline" class="title-icon"></ion-icon>
+              Configuración de Base de Datos
+            </h3>
+            
+            <div class="connection-status-panel">
+              <div class="status-indicator">
+                <span class="status-label">Estado actual:</span>
+                @if (!firebaseConfig.enabled) {
+                  <ion-badge color="medium" class="status-badge">
+                    <ion-icon name="cloud-offline-outline" slot="start"></ion-icon>
+                    Desconectado (Local)
+                  </ion-badge>
+                } @else if (connectionStatus === 'connected') {
+                  <ion-badge color="success" class="status-badge">
+                    <ion-icon name="cloud-done-outline" slot="start"></ion-icon>
+                    Conectado (Firestore)
+                  </ion-badge>
+                } @else if (connectionStatus === 'error') {
+                  <ion-badge color="danger" class="status-badge">
+                    <ion-icon name="alert-circle-outline" slot="start"></ion-icon>
+                    Error de Conexión
+                  </ion-badge>
+                } @else {
+                  <ion-badge color="warning" class="status-badge">
+                    <ion-icon name="cloud-outline" slot="start"></ion-icon>
+                    Desconectado
+                  </ion-badge>
+                }
+              </div>
+            </div>
+
+            <ion-list class="db-form-list" lines="none">
+              <ion-item class="db-form-item toggle-item">
+                <ion-label class="toggle-label">Activar Base de Datos Remota (Firestore)</ion-label>
+                <ion-toggle slot="end" [(ngModel)]="firebaseConfig.enabled" (ionChange)="saveConfig()" class="custom-toggle"></ion-toggle>
+              </ion-item>
+
+              @if (firebaseConfig.enabled) {
+                <div class="db-inputs-container">
+                  <ion-item class="db-form-item stacked-item">
+                    <ion-label position="stacked" class="db-field-label">ID del Proyecto Firebase <span class="required">*</span></ion-label>
+                    <ion-input [(ngModel)]="firebaseConfig.bucketName" placeholder="ej. emtacapt" type="text" class="db-input"></ion-input>
+                  </ion-item>
+
+                  <ion-item class="db-form-item stacked-item">
+                    <ion-label position="stacked" class="db-field-label">API Key / Token (Opcional)</ion-label>
+                    <ion-input [(ngModel)]="firebaseConfig.apiKey" placeholder="ej. AIzaSy..." type="password" class="db-input"></ion-input>
+                  </ion-item>
+                </div>
+
+                <div class="db-action-buttons">
+                  <ion-button expand="block" fill="solid" color="primary" (click)="saveConfig()" class="db-save-btn">
+                    <ion-icon name="save-outline" slot="start"></ion-icon>
+                    Guardar Configuración
+                  </ion-button>
+                  
+                  <ion-button expand="block" fill="outline" color="primary" (click)="testConnection()" [disabled]="isTestingConnection" class="db-test-btn">
+                    @if (isTestingConnection) {
+                      <ion-spinner name="crescent" slot="start" class="btn-spinner"></ion-spinner>
+                      Verificando conexión...
+                    } @else {
+                      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+                      Probar Conexión
+                    }
+                  </ion-button>
+                </div>
+
+                @if (testResultSuccess !== null) {
+                  <div class="test-result-alert" [class.success-alert]="testResultSuccess" [class.error-alert]="!testResultSuccess">
+                    <ion-icon [name]="testResultSuccess ? 'cloud-done-outline' : 'alert-circle-outline'" class="alert-icon"></ion-icon>
+                    <p class="alert-message">{{ testResultMessage }}</p>
+                  </div>
+                }
+              }
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      <!-- LOGOUT BUTTON -->
+      <div class="logout-section-container">
+        <ion-button expand="block" color="danger" fill="outline" (click)="logout()" class="logout-btn">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          Cerrar Sesión
+        </ion-button>
+      </div>
+
+    </div>
+  }
+</ion-content>
+
